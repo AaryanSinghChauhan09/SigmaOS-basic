@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-basic"
+version = "0.1.0"
+category = "dos"
+description = "BASIC interpreter and legacy program runner for SigmaOS"
