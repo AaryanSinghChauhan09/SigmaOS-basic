@@ -62,7 +62,9 @@ pub struct ComponentRegistry {
 
 impl ComponentRegistry {
     pub fn new() -> Self {
-        Self { entries: Vec::new() }
+        Self {
+            entries: Vec::new(),
+        }
     }
 
     pub fn register(&mut self, entry: ComponentEntry) -> Result<(), ComponentError> {
@@ -81,7 +83,10 @@ impl ComponentRegistry {
     }
 
     pub fn running_count(&self) -> usize {
-        self.entries.iter().filter(|e| e.status == EntryStatus::Running).count()
+        self.entries
+            .iter()
+            .filter(|e| e.status == EntryStatus::Running)
+            .count()
     }
 }
 
@@ -127,7 +132,8 @@ mod tests {
     fn test_duplicate_entry_aaa() {
         // Arrange
         let mut reg = ComponentRegistry::new();
-        reg.register(ComponentEntry::new("dup", "First").unwrap()).unwrap();
+        reg.register(ComponentEntry::new("dup", "First").unwrap())
+            .unwrap();
 
         // Act
         let res = reg.register(ComponentEntry::new("dup", "Second").unwrap());
@@ -214,9 +220,12 @@ mod tests {
     fn test_multiple_entries() {
         // Arrange
         let mut reg = ComponentRegistry::new();
-        reg.register(ComponentEntry::new("e1", "Entry 1").unwrap()).unwrap();
-        reg.register(ComponentEntry::new("e2", "Entry 2").unwrap()).unwrap();
-        reg.register(ComponentEntry::new("e3", "Entry 3").unwrap()).unwrap();
+        reg.register(ComponentEntry::new("e1", "Entry 1").unwrap())
+            .unwrap();
+        reg.register(ComponentEntry::new("e2", "Entry 2").unwrap())
+            .unwrap();
+        reg.register(ComponentEntry::new("e3", "Entry 3").unwrap())
+            .unwrap();
         // Act / Assert
         assert_eq!(reg.get("e1").unwrap().label, "Entry 1");
         assert_eq!(reg.get("e2").unwrap().label, "Entry 2");
