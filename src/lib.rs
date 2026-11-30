@@ -144,4 +144,93 @@ mod tests {
         // Assert
         assert!(matches!(res, Err(ComponentError::InvalidConfig(_))));
     }
+
+    #[test]
+    fn test_get_nonexistent_entry() {
+        // Arrange
+        let reg = ComponentRegistry::new();
+        // Act
+        let result = reg.get("nonexistent");
+        // Assert
+        assert!(matches!(result, Err(ComponentError::NotFound(_))));
+    }
+
+    #[test]
+    fn test_stop_entry() {
+        // Arrange
+        let mut entry = ComponentEntry::new("svc-1", "Service").unwrap();
+        entry.start();
+        // Act
+        entry.stop();
+        // Assert
+        assert_eq!(entry.status, EntryStatus::Stopped);
+    }
+
+    #[test]
+    fn test_add_tag() {
+        // Arrange
+        let mut entry = ComponentEntry::new("item-1", "Item").unwrap();
+        // Act
+        entry.add_tag("legacy");
+        entry.add_tag("interpreter");
+        // Assert
+        assert_eq!(entry.tags.len(), 2);
+    }
+
+    #[test]
+    fn test_add_empty_tag() {
+        // Arrange
+        let mut entry = ComponentEntry::new("item-1", "Item").unwrap();
+        // Act
+        entry.add_tag("");
+        // Assert
+        assert_eq!(entry.tags.len(), 0);
+    }
+
+    #[test]
+    fn test_entry_status_lifecycle() {
+        // Arrange
+        let mut entry = ComponentEntry::new("svc", "Service").unwrap();
+        assert_eq!(entry.status, EntryStatus::Ready);
+        // Act
+        entry.start();
+        // Assert
+        assert_eq!(entry.status, EntryStatus::Running);
+        // Act
+        entry.stop();
+        // Assert
+        assert_eq!(entry.status, EntryStatus::Stopped);
+    }
+
+    #[test]
+    fn test_running_count_empty() {
+        // Arrange
+        let reg = ComponentRegistry::new();
+        // Act / Assert
+        assert_eq!(reg.running_count(), 0);
+    }
+
+    #[test]
+    fn test_multiple_entries() {
+        // Arrange
+        let mut reg = ComponentRegistry::new();
+        reg.register(ComponentEntry::new("e1", "Entry 1").unwrap()).unwrap();
+        reg.register(ComponentEntry::new("e2", "Entry 2").unwrap()).unwrap();
+        reg.register(ComponentEntry::new("e3", "Entry 3").unwrap()).unwrap();
+        // Act / Assert
+        assert_eq!(reg.get("e1").unwrap().label, "Entry 1");
+        assert_eq!(reg.get("e2").unwrap().label, "Entry 2");
+        assert_eq!(reg.get("e3").unwrap().label, "Entry 3");
+    }
+
+    #[test]
+    fn test_entry_status_values() {
+        // Arrange / Act
+        let ready = EntryStatus::Ready;
+        let running = EntryStatus::Running;
+        let stopped = EntryStatus::Stopped;
+        // Assert
+        assert_ne!(ready, running);
+        assert_ne!(running, stopped);
+    }
 }
