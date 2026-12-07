@@ -3,3 +3,9 @@ name = "SigmaOS-basic"
 version = "0.1.0"
 category = "dos"
 description = "BASIC interpreter and legacy program runner for SigmaOS"
+
+[consolidation]
+status = "consolidated"
+into = "SigmaOS-dev-tools"
+date = "2026-12-07"
+note = "Identical ComponentEntry/ComponentRegistry template stub consolidated into SigmaOS-dev-tools (working implementation); repo archived (reversible via unarchive)."
