@@ -1,6 +1,6 @@
 ---
 name: sigmaos-basic-maintenance
-description: Maintain SigmaOS-basic (system): Classic-BASIC interpreter (lexer/parser/evaluator) and sigmaos-basic runner for SigmaOS
+description: "Maintain SigmaOS-basic (system): Classic-BASIC interpreter (lexer/parser/evaluator) and sigmaos-basic runner for SigmaOS"
 ---
 
 # SigmaOS-basic Maintenance & Parity Skill
