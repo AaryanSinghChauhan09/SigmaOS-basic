@@ -4,7 +4,7 @@ BASIC interpreter and legacy program runner for SigmaOS
 
 ## Overview
 
-`SigmaOS-basic` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-basic` — Classic-BASIC interpreter (lexer/parser/evaluator) and sigmaos-basic runner for SigmaOS. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
