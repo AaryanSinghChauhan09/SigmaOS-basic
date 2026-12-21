@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-basic` code, tests, manifests, or doc
 | **Category** | dos |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "basic-interpreter", "sigmaos-basic" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** implemented
+- **Test Evidence:** 23 tests passing (cargo test); clippy -D warnings clean; fmt clean
+- **Next Milestone:** See STATUS.md §1 and wiki REMAINING_WORK.md backlog
+- **CI Workflows:** ci.yml
+- **Git State:** `main` @ 9767fbe; clean, pushed
 
 ## 3. Rules & Guidelines
 
