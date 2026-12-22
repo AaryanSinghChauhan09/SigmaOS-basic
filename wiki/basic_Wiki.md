@@ -6,7 +6,7 @@ Classic-BASIC interpreter (lexer/parser/evaluator) and sigmaos-basic runner for 
 
 SigmaOS-basic is a SigmaOS component. **Category:** dos
 
-**Provides:** `basic-interpreter` `sigmaos-basic`
+**Provides:** `basic-interpreter`, `sigmaos-basic`
 
 **Depends on:** (none)
 
