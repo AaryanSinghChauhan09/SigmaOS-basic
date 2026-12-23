@@ -1,9 +1,9 @@
 # SigmaOS-basic
 
 - **Description:** Classic-BASIC interpreter (lexer/parser/evaluator) and sigmaos-basic runner for SigmaOS
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 5 source file(s), ~1621 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `basic-interpreter`, `sigmaos-basic`
 
 ## CLI
