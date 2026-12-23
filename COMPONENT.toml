@@ -3,6 +3,7 @@ name = "SigmaOS-basic"
 version = "0.1.0"
 category = "dos"
 description = "Classic-BASIC interpreter (lexer/parser/evaluator) and sigmaos-basic runner for SigmaOS"
+license = "GPL-3.0-or-later"
 
 [contract]
 provides = ["basic-interpreter", "sigmaos-basic"]
