@@ -9,5 +9,5 @@ provides = ["basic-interpreter", "sigmaos-basic"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
 test_evidence = "23 tests passing (cargo test); clippy -D warnings clean; fmt clean"
