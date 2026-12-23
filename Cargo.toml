@@ -3,6 +3,7 @@ name = "sigmaos_basic"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-basic"
 description = "Classic-BASIC interpreter (lexer/parser/evaluator) and sigmaos-basic runner for SigmaOS"
 
 [[bin]]
